@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220" role="img" aria-labelledby="title description">
+  <title id="title">First-order equivalent cell circuit</title>
+  <desc id="description">An open circuit voltage source in series with ohmic resistor R0 and a parallel R1 C1 polarization branch. Charging current is positive into the top terminal.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#215a76"/></marker></defs>
+  <rect x="1" y="1" width="518" height="218" rx="8" fill="#fff" stroke="#dce4e1"/>
+  <g fill="none" stroke="#253933" stroke-width="2">
+    <path d="M79 102V78H128L135 68 144 88 153 68 162 88 171 68 178 78H222V47H267L274 37 283 57 292 37 301 57 310 37 317 47H355V78H451"/>
+    <path d="M222 78V110H280M292 110H355V78M280 99V121M292 99V121M79 144V177H451"/>
+    <circle cx="79" cy="123" r="21"/>
+    <circle cx="451" cy="78" r="3" fill="white"/><circle cx="451" cy="177" r="3" fill="white"/>
+    <circle cx="222" cy="78" r="2" fill="#253933"/><circle cx="355" cy="78" r="2" fill="#253933"/>
+    <path d="M73 116H85M79 110V122M73 132H85"/>
+  </g>
+  <path d="M425 60H375" stroke="#215a76" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <g fill="#162e27" text-anchor="middle" font-family="Times New Roman, Liberation Serif, serif" font-size="17">
+    <text x="153" y="56">R₀</text><text x="292" y="25">R₁</text><text x="286" y="143">C₁</text>
+    <text x="48" y="128">Vₒ</text><text x="470" y="132">V</text>
+    <text x="400" y="47" fill="#215a76">I</text>
+  </g>
+</svg>

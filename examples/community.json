@@ -1,0 +1,303 @@
+{
+  "installation": {
+    "meters": {
+      "west": "participantWest",
+      "east": "participantEast",
+      "pv": "producer"
+    },
+    "components": {
+      "west_load": {
+        "type": "load",
+        "meter": "west"
+      },
+      "east_load": {
+        "type": "load",
+        "meter": "east"
+      },
+      "pv": {
+        "type": "solar",
+        "meter": "pv"
+      },
+      "west_battery": {
+        "type": "subsystem",
+        "subsystem": "StorageUnit",
+        "meter": "west"
+      },
+      "east_battery": {
+        "type": "protected_battery",
+        "meter": "east",
+        "parameters": {
+          "capacity": 10,
+          "initial": 5,
+          "minimum_energy": 3,
+          "charge": 4,
+          "discharge": 4,
+          "apparent_power": 4
+        }
+      },
+      "ev": {
+        "type": "charger",
+        "meter": "east",
+        "parameters": {
+          "capacity": 15,
+          "power": 2
+        }
+      }
+    },
+    "feeder": {
+      "base_kva": 10,
+      "branches": {
+        "west": {
+          "parent": "slack",
+          "resistance": 0.1,
+          "reactance": 0
+        },
+        "east": {
+          "parent": "slack",
+          "resistance": 0.01,
+          "reactance": 0
+        }
+      },
+      "meters": {
+        "west": {
+          "bus": "west"
+        },
+        "east": {
+          "bus": "east"
+        },
+        "pv": {
+          "bus": "slack"
+        }
+      },
+      "branch_outputs": true
+    },
+    "gateways": {
+      "west": {
+        "ordering": "latest"
+      },
+      "east": {
+        "ordering": "latest"
+      }
+    },
+    "expose": {
+      "west": {
+        "source": "west_battery.request",
+        "access": "write",
+        "gateway": "west"
+      },
+      "east": {
+        "source": "east_battery.request",
+        "access": "write",
+        "gateway": "east"
+      },
+      "ev": {
+        "source": "ev.request",
+        "access": "write",
+        "gateway": "east"
+      },
+      "departure": {
+        "source": "ev.departure",
+        "access": "read",
+        "gateway": "east"
+      },
+      "voltage": {
+        "source": "grid/west.voltage",
+        "access": "read",
+        "gateway": "west"
+      },
+      "west_energy": {
+        "source": "west_battery.energy",
+        "access": "read",
+        "gateway": "west"
+      },
+      "west_reactive": {
+        "source": "west_battery.reactive_request",
+        "access": "write",
+        "gateway": "west"
+      }
+    },
+    "signals": {
+      "west_battery.protection_voltage": "grid/west.voltage",
+      "east_battery.protection_voltage": "grid/east.voltage"
+    },
+    "subsystems": {
+      "StorageUnit": {
+        "version": "1.0",
+        "parameters": {
+          "capacity": 10,
+          "initial": 5,
+          "minimum_energy": 3,
+          "charge": 4,
+          "discharge": 4,
+          "apparent_power": 4,
+          "voltage_gain": 2
+        },
+        "components": {
+          "inverter": {
+            "type": "protected_battery",
+            "parameters": {
+              "capacity": {
+                "parameter": "capacity"
+              },
+              "initial": {
+                "parameter": "initial"
+              },
+              "minimum_energy": {
+                "parameter": "minimum_energy"
+              },
+              "charge": {
+                "parameter": "charge"
+              },
+              "discharge": {
+                "parameter": "discharge"
+              },
+              "apparent_power": {
+                "parameter": "apparent_power"
+              },
+              "voltage_gain": {
+                "parameter": "voltage_gain"
+              }
+            }
+          }
+        },
+        "ports": {
+          "request": "inverter.request",
+          "energy": "inverter.energy",
+          "power": "inverter.power",
+          "voltage": "inverter.voltage",
+          "protection_voltage": "inverter.protection_voltage",
+          "interlock": "inverter.interlock",
+          "tripped": "inverter.tripped",
+          "reactive": "inverter.reactive",
+          "target": "inverter.target",
+          "reactive_request": "inverter.reactive_request"
+        }
+      }
+    },
+    "voltage_inputs": {
+      "west_battery.voltage": "west"
+    }
+  },
+  "experiment": {
+    "start": "2025-01-01T00:00:00Z",
+    "steps": 4,
+    "seconds": 900,
+    "inputs": {
+      "west_load.demand": [
+        3,
+        5,
+        3,
+        3
+      ],
+      "east_load.demand": 3,
+      "pv.generation": 2,
+      "ev.connected": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "ev.arrival": 1,
+      "west_battery/inverter.interlock": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "gateways": {
+      "east": {
+        "online": [
+          1,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    "settlement": {
+      "eligible": [
+        "west",
+        "east",
+        "pv"
+      ],
+      "interval_steps": 1,
+      "sharing": 0.05,
+      "import": 0.1,
+      "export": 0.02,
+      "tariffs": {
+        "west": {
+          "import": 0.4
+        }
+      }
+    },
+    "tests": {
+      "west_voltage": {
+        "signal": "grid/west.voltage",
+        "metric": "min",
+        "min": 0.95
+      },
+      "departure_energy": {
+        "signal": "ev.departure_energy",
+        "metric": "max",
+        "min": 1.5
+      }
+    }
+  },
+  "controllers": {
+    "WestDispatch": {
+      "driver": {
+        "type": "schedule",
+        "version": "1",
+        "commands": {
+          "west": [
+            null,
+            -2,
+            null,
+            null
+          ],
+          "ev": [
+            2,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "actions": {
+        "west": "west",
+        "ev": "ev"
+      },
+      "observations": {}
+    },
+    "EastDispatch": {
+      "driver": {
+        "type": "schedule",
+        "version": "1",
+        "commands": {
+          "east": [
+            null,
+            -2,
+            null,
+            null
+          ],
+          "ev": [
+            2,
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      "actions": {
+        "east": "east",
+        "ev": "ev"
+      },
+      "observations": {}
+    }
+  },
+  "controller": {
+    "type": "registered",
+    "id": "WestDispatch"
+  }
+}

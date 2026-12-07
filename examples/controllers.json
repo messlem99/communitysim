@@ -1,0 +1,4 @@
+{
+  "reference": {"type": "schedule", "commands": {}},
+  "candidate": {"type": "schedule", "commands": {"dispatch": -2}}
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-simulation-workspace"
+version = "0.3.0"
+description = "Supervisory energy-system simulation and controller verification"
+readme = "README.md"
+license = "LicenseRef-CommunitySim-Academic-Research-1.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "field/*-license.txt"]
+requires-python = ">=3.11"
+dependencies = ["matplotlib==3.10.8"]
+
+[project.optional-dependencies]
+rl = ["gymnasium==1.2.3"]
+validation = ["scipy==1.17.0", "openpyxl==3.1.5"]
+
+[project.scripts]
+energy-workspace = "main:main"
+energy-ems = "ems.__main__:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+packages = ["engine", "ems", "examples", "field", "ui"]
+
+[tool.setuptools.data-files]
+"share/communitysim" = ["CITATION.cff"]
+
+[tool.setuptools.package-data]
+examples = ["*.json", "*.csv"]
+field = ["*.json.gz", "*.txt"]
+ui = ["*.html", "*.css", "*.js", "*.svg"]

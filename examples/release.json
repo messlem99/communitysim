@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "battery_dispatch": {
+      "experiment": "site.json",
+      "reference": {"type": "schedule"},
+      "candidate": {"type": "schedule", "commands": {"dispatch": -2}},
+      "max_cost_change": 0
+    },
+    "heating_comfort": {
+      "experiment": "heating.json",
+      "candidate": {"type": "schedule", "commands": {"permit": 1}}
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "installation": {
+    "meters": {"hall": "tenant"},
+    "components": {
+      "heat": {
+        "type": "heatpump",
+        "meter": "hall",
+        "parameters": {
+          "power": 3,
+          "cop": 3,
+          "conductance": 0.6,
+          "thermal_capacity": 5,
+          "initial": 20,
+          "setpoint": 20,
+          "deadband": 1
+        }
+      }
+    },
+    "expose": {
+      "temperature": {"source": "heat.temperature", "access": "read"},
+      "permit": {"source": "heat.request", "access": "write"}
+    },
+    "forecasts": {"outside": {"unit": "degC", "horizon": 3}}
+  },
+  "experiment": {
+    "start": "2026-01-15T09:00:00Z",
+    "seconds": 900,
+    "steps": 8,
+    "inputs": {"heat.outside": 8},
+    "forecasts": {
+      "outside": [
+        {"issued": "2026-01-15T08:30:00Z", "target": "2026-01-15T09:30:00Z", "value": 10},
+        {"issued": "2026-01-15T09:15:00Z", "target": "2026-01-15T09:30:00Z", "value": 8}
+      ]
+    },
+    "tests": {
+      "comfort": {"signal": "heat.temperature", "metric": "min", "min": 19}
+    }
+  },
+  "controller": {"commands": {"permit": [1, 1, 0, 0, 1, 1, 1, 1]}}
+}

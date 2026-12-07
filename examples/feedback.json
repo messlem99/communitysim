@@ -1,0 +1,34 @@
+{
+  "installation": {
+    "meters": {"site": "operator"},
+    "components": {
+      "demand": {"type": "load", "meter": "site"},
+      "storage": {
+        "type": "battery", "meter": "site",
+        "parameters": {"capacity": 10, "initial": 5, "charge": 4, "discharge": 4}
+      },
+      "previous": {"type": "delay"},
+      "control": {"type": "gain", "parameters": {"gain": -0.5}}
+    },
+    "signals": {
+      "previous.power": "meter/site.power",
+      "control.power": "previous.power",
+      "storage.request": "control.power"
+    },
+    "expose": {"grid": {"access": "read", "source": "meter/site.power"}}
+  },
+  "experiment": {
+    "start": "2026-01-15T09:00:00Z",
+    "seconds": 900,
+    "steps": 4,
+    "inputs": {"demand.demand": 3},
+    "tests": {
+      "feedback": {
+        "metric": "trace",
+        "signal": "meter/site.power",
+        "expected": [3, 1.5, 2.25, 1.875],
+        "max": 0.000001
+      }
+    }
+  }
+}

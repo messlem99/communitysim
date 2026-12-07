@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="372" viewBox="0 0 1000 372" role="img" aria-labelledby="title description">
+  <title id="title">Site electrical and supervisory connections</title>
+  <desc id="description">PV, battery inverter and site load connect to the AC bus. Import and export pass through a settlement meter. A separate path connects the battery controls to a gateway and the EMS.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#215a76"/></marker>
+  </defs>
+  <rect x="1" y="1" width="998" height="370" rx="8" fill="#fff" stroke="#d7e1dc"/>
+  <g fill="#f3f7f5" stroke="#46655d" stroke-width="1.5">
+    <rect x="62" y="49" width="184" height="45" rx="4"/>
+    <rect x="62" y="123" width="184" height="45" rx="4"/>
+    <rect x="62" y="197" width="184" height="45" rx="4"/>
+    <rect x="470" y="123" width="184" height="45" rx="4"/>
+    <rect x="754" y="123" width="184" height="45" rx="4"/>
+    <rect x="470" y="284" width="184" height="45" rx="4"/>
+    <rect x="754" y="284" width="184" height="45" rx="4"/>
+  </g>
+  <g fill="none" stroke="#253933" stroke-width="2.2">
+    <path d="M246 71.5H345 M246 145.5H470 M246 219.5H345 M654 145.5H754"/>
+    <path d="M345 49V242" stroke-width="5"/>
+  </g>
+  <g stroke="#215a76" stroke-width="1.8" fill="none" stroke-dasharray="6 4" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M56 145.5H34V306.5H463"/>
+    <path d="M661 306.5H747"/>
+  </g>
+  <g text-anchor="middle" fill="#162e27" font-family="Times New Roman, Liberation Serif, serif" font-size="21">
+    <text x="154" y="78">PV inverter</text><text x="154" y="152">Battery inverter</text>
+    <text x="154" y="226">Site load</text><text x="562" y="152">Settlement meter</text>
+    <text x="846" y="152">Distribution grid</text><text x="562" y="313">Gateway</text><text x="846" y="313">EMS</text>
+    <text x="345" y="33">Site AC bus</text>
+    <text x="253" y="291" fill="#215a76" font-size="17">Equipment commands and telemetry</text>
+  </g>
+</svg>

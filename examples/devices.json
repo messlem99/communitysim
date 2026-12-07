@@ -1,0 +1,3 @@
+{
+  "ess0": {"command": "ess_dispatch", "power": "ess_power", "energy": "ess_energy"}
+}

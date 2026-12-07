@@ -1,0 +1,126 @@
+CommunitySim Academic Research License 1.0
+
+Copyright (c) 2026 Messlem Abdelkader
+
+1. Scope
+
+"Licensor" means Messlem Abdelkader (GitHub: messlem99), to the extent he
+holds or is authorized to license the relevant rights. "Software" means
+CommunitySim's original code, documentation, examples, and other original
+project materials made available by the Licensor under this license.
+Modified copies and substantial portions of the Software remain subject
+to this license as to the Software they contain. Third-party components,
+datasets, and dependencies retain their own terms. See
+THIRD_PARTY_NOTICES.md.
+
+This license permits the exercise of rights granted below upon compliance
+with its conditions. Merely receiving or inspecting a copy does not create
+a payment obligation. This license leaves intact any rights you have under
+applicable law without permission from the Licensor and any rights validly
+granted under a separate license.
+
+2. Free academic research
+
+The Licensor grants a worldwide, royalty-free, nonexclusive,
+nontransferable license to use, reproduce, execute, and modify the Software
+solely for Qualifying Academic Research. The license extends only to the
+Academic Institution and its Authorized Researchers engaged in that
+research. No sublicensing is permitted.
+
+An "Academic Institution" is a public or nonprofit university, college, or
+other degree-granting higher education institution recognized or accredited
+by the competent authority where it operates. An "Authorized Researcher"
+is a current student, faculty member, or formally appointed researcher who
+is authorized by the Academic Institution to participate in the project
+under its supervision. An academic affiliation by itself does not qualify
+work performed for another organization or in a separate capacity.
+
+"Qualifying Academic Research" means independently conducted,
+noncommercial research within an Academic Institution's research program.
+Its primary purpose must be to generate knowledge that can be publicly
+disseminated. Ordinary publication review, protection of confidential
+participant data, and a time-limited review for publication or patent
+filing do not by themselves disqualify the work. Funding alone does not
+disqualify independently directed, publishable work when the funder
+receives no right to use the Software, no service or deliverable developed
+for its business, and no preferential access to results for its business
+operations beyond a limited publication review.
+
+The free grant permits giving copies to Authorized Researchers engaged in
+the same Qualifying Academic Research, including eligible collaborating
+institutions, provided each recipient receives the complete license and
+copyright notices and independently qualifies for the grant. Keep access
+limited to those recipients. An Academic Institution may use a hosting
+provider to store or process the Software on its instructions for that
+research, provided the provider receives no independent right to use,
+distribute, or offer the Software. Any separate rights granted by the
+repository hosting platform's applicable terms remain governed by those
+terms.
+
+3. Attribution
+
+Retain this license, the copyright and attribution notices, and applicable
+third-party notices in all permitted copies or distributions of the
+Software, including modified copies. Identify material modifications
+when distributing a modified copy.
+
+When publishing or publicly presenting research that used the Software,
+credit both CommunitySim and its developer, Messlem Abdelkader. Cite the
+repository and the version or revision actually used. Apply this condition
+to papers, preprints, theses, posters, presentations, and publicly released
+reproducibility materials. Place the citation in the customary references,
+software credits, or acknowledgments. CITATION.cff supplies citation
+metadata. This license grants no right to imply endorsement.
+
+4. Paid license required for all other use
+
+Any use outside the free grant requires a separate paid written license
+signed by the Licensor and the licensee before that use starts. This includes use by or for a
+business for its own purposes, even in internal or unpaid work, and use by
+a person or organization outside Qualifying Academic Research. Examples
+include commercial research and development, internal testing or
+benchmarking, pilots and proofs of concept, procurement evaluations,
+consulting, sponsored services or deliverables for a business, teaching
+or training, product development, incorporation into another product,
+production deployment, redistribution outside Section 2, and provision of
+access or functionality as a hosted service.
+
+This requirement applies whether the Software is used directly, in
+modified form, through an integration or API, or on an organization's
+behalf by a contractor, affiliate, university, or other intermediary.
+An eligible academic project does not cover subsequent use of the
+Software in a different project or by a different user that is outside
+the free grant. A commercial customer must obtain the written license
+and pay the agreed initial license fee before its first use. Neither
+a request for a license nor silence grants permission.
+
+To request a paid license, contact the repository owner, messlem99, using
+the contact information on the GitHub profile at
+https://github.com/messlem99 or, if you have access, through the
+CommunitySim repository at https://github.com/messlem99/communitysim.
+Fees, users, and scope are set in the separate written agreement.
+
+5. Reservation, termination, and liability
+
+All rights not expressly granted are reserved. This license imposes no
+restriction on independently created materials or the independent use of
+published research findings. Attribution under Section 3 applies when
+those findings are published or publicly presented as research that used
+the Software.
+
+The rights granted to you under this license terminate automatically if
+you breach its conditions. Stop exercising those rights and, to the
+extent permitted by law, delete or return copies under your control,
+except copies that applicable law requires you to retain. Termination
+does not affect the rights of recipients who remain in compliance.
+Sections 3, 4, and 5 survive as applicable. If part of this license is
+unenforceable, the remaining provisions continue to apply to the extent
+permitted by law.
+
+To the fullest extent permitted by law, the Software is provided "AS IS",
+without express or implied warranties, including merchantability,
+fitness for a particular purpose, and noninfringement. To the fullest
+extent permitted by law, the Licensor is not liable for losses, damages,
+or other liability arising from the Software or its use, whether in
+contract, tort, or otherwise. Nothing in this license excludes liability
+or rights that applicable law does not allow the parties to exclude.

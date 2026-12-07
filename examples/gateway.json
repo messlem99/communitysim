@@ -1,0 +1,15 @@
+{
+  "installation": {
+    "meters": {"site": "owner"},
+    "components": {"battery": {
+      "type": "battery", "meter": "site",
+      "parameters": {"capacity": 10, "initial": 5, "charge": 4, "discharge": 4}
+    }},
+    "expose": {
+      "ess_power": {"access": "read", "source": "battery.power"},
+      "ess_energy": {"access": "read", "source": "battery.energy"},
+      "ess_dispatch": {"access": "write", "source": "battery.request"}
+    }
+  },
+  "experiment": {"start": "2026-01-15T00:00:00Z", "steps": 4, "seconds": 900, "gateway": [1, 1, 0, 1]}
+}

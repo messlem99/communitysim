@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy Simulation Workspace</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="command-bar">
+    <div class="identity"><span class="mark" aria-hidden="true">∿</span><h1>CommunitySim</h1></div>
+    <div class="actions project-actions">
+      <button id="projects">Projects</button>
+      <button id="new">New</button>
+      <label class="button">Open<input id="open" type="file" accept=".json,application/json"></label>
+      <button id="save">Export</button>
+      <select id="demo" aria-label="Load example">
+        <option value="">Examples</option>
+        <option value="synthetic">Synthetic installation</option>
+        <option value="lab">Controller lab</option>
+        <option value="reference">Two-site community</option>
+        <option value="eigg">Isle of Eigg</option>
+        <option value="leaf">Nissan Leaf cell</option>
+      </select>
+    </div>
+    <div class="actions run"><button id="assistant-open" type="button">Assistant</button><button id="validate">Validate</button><button id="run" class="primary"><span class="play-icon" aria-hidden="true"></span>Run simulation</button></div>
+  </header>
+  <main>
+    <div class="workbench">
+      <aside class="navigator" aria-label="Component palette">
+        <div class="pane-heading"><h2>Component palette</h2><button id="toggle-palette" type="button" aria-label="Hide palette" aria-expanded="true" aria-controls="palette-content">‹</button></div>
+        <div id="palette-content">
+          <div class="palette-search"><input type="search" id="palette-search" placeholder="Filter components" aria-label="Filter components"></div>
+          <div id="palette-items"></div>
+        </div>
+      </aside>
+      <div class="work-area">
+        <nav class="workspace-tabs" aria-label="Workspace sections">
+          <button data-view="model" aria-current="page"><span aria-hidden="true">◇</span> Model graph</button>
+          <button data-view="controllers"><span aria-hidden="true">⇄</span> Controllers</button>
+          <button data-view="installation"><span aria-hidden="true">▦</span> Installation</button>
+          <button data-view="scenario"><span aria-hidden="true">◷</span> Scenario</button>
+          <button data-view="data"><span aria-hidden="true">▤</span> Data</button>
+          <button data-view="runs"><span aria-hidden="true">▷</span> Runs</button>
+          <button data-view="results"><span aria-hidden="true">⌁</span> Results</button>
+        </nav>
+        <section id="controllers" class="editor-view" hidden>
+          <article class="controller-surface">
+            <div class="title"><div><h2>Controller flow</h2><p class="muted" id="active-controller"></p></div>
+              <div class="actions"><label class="inline-label">Controller<select id="registry"></select></label>
+              <button type="button" id="activate-controller">Activate</button>
+              <button type="button" id="new-controller">New controller</button>
+              <button id="toggle-controller-inspector" type="button" aria-controls="controller-sidebar" aria-expanded="true">Inspector</button></div>
+            </div>
+            <div class="controller-viewport">
+              <div id="controller-graph" class="controller-graph" aria-label="Observation, controller and action connections"></div>
+            </div>
+            <p class="controller-note" id="flow-note"></p>
+          </article>
+          <aside id="controller-sidebar" class="controller-side" aria-label="Controller inspector">
+            <div class="pane-heading"><h2>Controller inspector</h2><button id="close-controller-inspector" type="button" aria-label="Hide controller inspector">×</button></div>
+          <article id="controller-editor" class="controller-editor">
+            <div class="title"><h2>Controller configuration</h2><button id="restore-controller" type="button">Reset changes</button></div>
+            <form id="controller-form">
+              <div class="controller-fields">
+                <label>Name<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+                <label>Driver<select name="kind"><option value="schedule">Schedule</option><option value="rules">Rules</option><option value="http">External EMS</option></select></label>
+                <label>Version<input name="version" required></label>
+              </div>
+              <div class="binding-workspace">
+                <div><div class="title"><h3>Observations</h3><button type="button" id="add-observation">Add input</button></div><div id="obs-ports"></div></div>
+                <div><div class="title"><h3>Actions</h3><button type="button" id="add-action">Add output</button></div><div id="action-ports"></div></div>
+                <div id="forecast-bindings"><div class="title"><h3>Forecasts</h3><button type="button" id="add-forecast">Add forecast</button></div><div id="forecast-ports"></div></div>
+              </div>
+              <div id="driver-settings"></div>
+              <div class="actions controller-footer">
+                <button class="primary">Save and activate</button>
+                <button type="button" id="delete-controller">Remove</button>
+              </div>
+            </form>
+          </article>
+          <article id="controller-benchmark">
+            <div class="title"><h2>Controller comparison</h2></div>
+            <form id="benchmark-form">
+              <label>Reference<select name="reference" id="compare-reference"></select></label>
+              <label>Candidate<select name="candidate" id="compare-candidate"></select></label>
+              <button>Run comparison</button>
+            </form>
+          </article>
+          </aside>
+        </section>
+    <section id="installation" class="columns" hidden>
+      <div>
+        <article>
+          <h2>Meters</h2>
+          <div id="meters"></div>
+          <div id="meter-home">
+          <form id="meter">
+            <label>Meter ID<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+            <label>Owner ID<input name="owner" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+            <button>Add meter</button>
+          </form>
+          </div>
+        </article>
+        <article>
+          <h2>Equipment</h2>
+          <div id="equipment"></div>
+          <div id="component-home">
+          <form id="component">
+            <label>Component ID<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+            <label>Type<select name="type" id="types" required></select></label>
+            <label>Meter<select name="meter" id="points" required></select></label>
+            <div id="parameters" class="fields"></div>
+            <button id="equipment-save">Add equipment</button>
+            <button id="equipment-cancel" type="button" hidden>Cancel edit</button>
+          </form>
+          </div>
+        </article>
+      </div>
+      <div>
+        <article>
+          <h2>EMS interface</h2>
+          <div id="signals"></div>
+          <form id="expose">
+            <label>Signal name<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+            <label>Access<select id="access" name="access"><option value="read">Read</option><option value="write">Write</option></select></label>
+            <label>Source<select id="source" name="source" required></select></label>
+            <label>Gateway<select id="ems-gateway" name="gateway"></select></label>
+            <label>Telemetry delay (intervals)<input name="telemetry_delay" type="number" min="0"></label>
+            <label>Telemetry availability<select name="telemetry_availability">
+              <option value="delivery">Retain samples through outages</option>
+              <option value="acquisition_and_delivery">Require online acquisition</option>
+            </select></label>
+            <button>Expose signal</button>
+          </form>
+          <h3>Distributed gateways</h3>
+          <div id="gateway-list"></div>
+          <form id="gateway-settings">
+            <label>Gateway ID<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+            <label>Ordering<select name="ordering"><option value="arrival">Arrival order</option><option value="latest">Latest issued wins</option><option value="fifo">Issue order (FIFO)</option></select></label>
+            <label>Command delay<input name="delay" type="number" min="0" value="0" required></label>
+            <label>Telemetry delay<input name="telemetry_delay" type="number" min="0" value="0" required></label>
+            <label>Command expiry<input name="expiry" type="number" min="1" value="1" required></label>
+            <button>Save gateway</button>
+          </form>
+          <h3>Scenario input requirements</h3>
+          <div id="requirements"></div>
+        </article>
+        <article>
+          <h2>Feeder</h2>
+          <form id="feeder-settings">
+            <label>Base power (kVA)<input name="base_kva" type="number" step="any" min="0.001" value="10" required></label>
+            <label>Slack voltage (pu)<input name="slack_pu" type="number" step="any" min="0.01" value="1" required></label>
+            <button>Save feeder</button>
+          </form>
+          <div id="feeder-branches"></div>
+          <form id="feeder-branch">
+            <label>Bus ID<input name="bus" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+            <label>Parent bus<select id="parent-bus" name="parent" required></select></label>
+            <label>Resistance (pu)<input name="resistance" type="number" min="0" step="any" required></label>
+            <label>Reactance (pu)<input name="reactance" type="number" min="0" step="any" required></label>
+            <button>Save branch</button>
+          </form>
+          <form id="feeder-meter">
+            <label>Meter<select id="feeder-meter-id" name="meter" required></select></label>
+            <label>Bus<select id="feeder-meter-bus" name="bus" required></select></label>
+            <label>Reactive to active ratio<input name="reactive_ratio" type="number" step="any" value="0" required></label>
+            <button>Connect meter</button>
+          </form>
+          <form id="voltage-link">
+            <label>Voltage input<select id="voltage-target" name="input" required></select></label>
+            <label>Bus<select id="voltage-bus" name="bus" required></select></label>
+            <button>Couple voltage</button>
+          </form>
+        </article>
+        <article>
+          <h2>Subsystem library</h2>
+          <label class="button">Import subsystem package<input id="import-subsystem" type="file" accept=".json,application/json"></label>
+          <form id="export-subsystem">
+            <label>Package name<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+            <label>Version<input name="version" value="1.0" required></label>
+            <label>Equipment and signal blocks<select id="package-blocks" name="blocks" multiple size="5" required></select></label>
+            <button>Export subsystem</button>
+          </form>
+        </article>
+        <article>
+          <h2>Configuration</h2>
+          <label for="config">Edit the complete installation and experiment</label>
+          <textarea id="config" spellcheck="false" rows="12"></textarea>
+          <button id="apply">Apply configuration</button>
+        </article>
+      </div>
+    </section>
+    <section id="model" class="editor-view">
+      <div class="model-editor">
+        <div class="canvas-bar">
+          <div class="model-legend"><span>Signal link</span><span>Meter connection</span></div>
+          <label class="inline-label">Hierarchy<select id="graph-scope"></select></label>
+          <button id="fit-graph" type="button">Arrange blocks</button>
+          <button id="toggle-inspector" type="button" aria-controls="model-sidebar" aria-expanded="true">Inspector</button>
+        </div>
+        <div id="board" class="board" aria-label="Model canvas" tabindex="0">
+          <div id="graph-area"><canvas id="wires" aria-hidden="true"></canvas><div id="blocks"></div></div>
+        </div>
+        <div class="canvas-footer">
+          <span id="canvas-count"></span>
+          <div class="actions">
+            <button id="canvas-minus" aria-label="Zoom out model" type="button">−</button>
+            <output id="canvas-zoom">100%</output>
+            <button id="canvas-plus" aria-label="Zoom in model" type="button">+</button>
+            <button id="canvas-fit" type="button">Fit</button>
+          </div>
+        </div>
+      </div>
+      <aside id="model-sidebar" aria-label="Model inspector">
+        <div class="pane-heading"><h2>Model inspector</h2><button id="close-model-inspector" type="button" aria-label="Hide model inspector">×</button></div>
+        <div id="node-draft" class="inspector-section" hidden>
+          <div class="title"><h3 id="draft-title"></h3><button id="close-draft" type="button" aria-label="Close configuration">×</button></div>
+        </div>
+        <div class="block-inspector inspector-section" id="block-inspector"></div>
+        <details class="inspector-section" open>
+          <summary>Connections</summary>
+          <form id="wire">
+            <label>Output<select id="wire-output" name="output" required></select></label>
+            <label>Input<select id="wire-input" name="input" required></select></label>
+            <div class="actions"><button>Connect ports</button><button id="clear-wire" type="button">Clear</button></div>
+          </form>
+          <div id="connections"></div>
+        </details>
+      </aside>
+    </section>
+    <section id="scenario" class="columns" hidden>
+      <article>
+        <h2>Simulation time</h2>
+        <form id="timing">
+          <label>Start with UTC offset<input name="start" required></label>
+          <label>Interval (seconds)<input name="seconds" type="number" min="1" required></label>
+          <label>Number of intervals<input name="steps" type="number" min="1" max="400000" required></label>
+          <label>Controller period (base steps)<input name="controller_period" type="number" min="1" required></label>
+          <label>Warm-up steps<input name="warmup_steps" type="number" min="0" required></label>
+          <label>Recovery steps<input name="recovery_steps" type="number" min="0" required></label>
+          <button>Apply timing</button>
+        </form>
+        <h2>Scenario inputs</h2>
+        <div id="bindings"></div>
+        <form id="binding">
+          <label>Input<select name="name" id="inputs" required></select></label>
+          <label>Value or interval array<input name="value" required placeholder="3 or [3, 4, 2]"></label>
+          <button>Bind input</button>
+        </form>
+        <form id="profile">
+          <label>Input<select name="name" id="profile-inputs" required></select></label>
+          <label>Time series<input name="file" type="file" accept=".csv,text/csv" required></label>
+          <label>Value column<input name="column" required></label>
+          <button>Import time series</button>
+        </form>
+      </article>
+      <article>
+        <h2>Forecast feeds</h2>
+        <div id="forecast-feeds"></div>
+        <form id="forecast-feed">
+          <label>Feed name<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+          <label>Unit<select name="unit"><option value="kW">Power (kW)</option><option value="currency/kWh">Price per kWh</option><option value="degC">Temperature (°C)</option></select></label>
+          <label>Visible horizon<input name="horizon" type="number" min="1" max="10000" value="4" required></label>
+          <label>Values known at run start<input name="values" required placeholder="3 or [3, 4, 2, 1]"></label>
+          <button>Add forecast feed</button>
+        </form>
+        <h2>Gateway availability</h2>
+        <form id="gateway">
+          <label>Online state or schedule<input name="availability" required placeholder="[1, 1, 0, 1]"></label>
+          <button>Apply availability</button>
+        </form>
+        <form id="link-availability">
+          <label>Gateway or channel<select name="route" id="network-route" required></select></label>
+          <label>Online state or schedule<input name="online" required placeholder="[1, 0, 1, 1]"></label>
+          <label>Command delay or schedule<input name="command_delay" placeholder="Use gateway default"></label>
+          <button>Apply link behavior</button>
+        </form>
+        <h2>Controller schedule</h2>
+        <div id="commands"></div>
+        <form id="command">
+          <label>Command<select name="name" id="writable" required></select></label>
+          <label>Value or interval array<input name="value" required></label>
+          <button>Apply schedule</button>
+        </form>
+        <h2>Measured trace validation</h2>
+        <div id="trace-checks"></div>
+        <form id="trace-check">
+          <label>Assessment ID<input name="name" required></label>
+          <label>Signal<select id="trace-signal" name="signal" required></select></label>
+          <label>Measured time series<input name="file" type="file" accept=".csv,text/csv" required></label>
+          <label>Value column<input name="column" required></label>
+          <label>Error metric<select name="statistic">
+            <option value="absolute_max">Maximum absolute error</option>
+            <option value="mae">Mean absolute error</option>
+            <option value="rmse">Root mean square error</option>
+          </select></label>
+          <label>Maximum error<input name="max" type="number" step="any" min="0" required></label>
+          <button>Add trace assessment</button>
+        </form>
+        <h2>Settlement and assessments</h2>
+        <form id="settlement-settings">
+          <label>Billing period (intervals)<input name="interval_steps" type="number" min="1" value="1" required></label>
+          <label>Default import rate<input name="import" placeholder="0.20"></label>
+          <label>Default export rate<input name="export" placeholder="0.05"></label>
+          <label>Sharing credit per kWh<input name="sharing" placeholder="0.03"></label>
+          <label>Eligible meters<select id="eligible-meters" name="eligible" multiple size="4"></select></label>
+          <button>Save settlement</button>
+        </form>
+        <form id="meter-tariff">
+          <label>Participant meter<select id="tariff-meter" name="meter" required></select></label>
+          <label>Import rate<input name="import" placeholder="Use default"></label>
+          <label>Export rate<input name="export" placeholder="Use default"></label>
+          <button>Save meter tariff</button>
+        </form>
+        <div id="bounds-list"></div>
+        <form id="assessment-bounds">
+          <label>Assessment ID<input name="name" required pattern="[A-Za-z][A-Za-z0-9_\-]*"></label>
+          <label>Calculation<select name="metric">
+            <option value="min">Minimum over run</option><option value="max">Maximum over run</option>
+            <option value="last">Final value</option><option value="sum">Sum of samples</option>
+            <option value="settlement">Settlement total</option>
+          </select></label>
+          <label>Signal<select id="bounds-signal" name="signal" required></select></label>
+          <label>Lower bound<input name="min" type="number" step="any"></label>
+          <label>Upper bound<input name="max" type="number" step="any"></label>
+          <button>Save assessment</button>
+        </form>
+        <details>
+        <summary>Advanced rules</summary>
+        <form id="rules">
+          <label>Settlement rules<textarea name="settlement" spellcheck="false" rows="6"></textarea></label>
+          <label>Assessments<textarea name="tests" spellcheck="false" rows="6"></textarea></label>
+          <button>Apply rules</button>
+        </form>
+        </details>
+      </article>
+    </section>
+    <section id="data" class="columns" hidden>
+      <article>
+        <h2>Time-series library</h2>
+        <label class="button">Import CSV<input id="data-import" type="file" accept=".csv,text/csv"></label>
+        <label>Dataset<select id="data-source"></select></label>
+        <form id="data-binding">
+          <label>Destination<select name="mode"><option value="input">Scenario input</option><option value="forecast">Forecast feed</option></select></label>
+          <label>Signal<select id="data-destination" name="destination" required></select></label>
+          <label>Value column<select id="data-value" name="value" required></select></label>
+          <label id="data-time-label">Timestamp column<select id="data-time" name="time"></select></label>
+          <label id="data-issued-label" hidden>Issue-time column<select id="data-issued" name="issued"></select></label>
+          <label id="data-target-label" hidden>Target-time column<select id="data-target" name="target"></select></label>
+          <label>Offset for timestamps without one<input name="offset" placeholder="+01:00" pattern="Z|[+-][0-9]{2}:[0-9]{2}"></label>
+          <label>Multiply values by<input name="factor" type="number" value="1" step="any" required></label>
+          <label>Add after scaling<input name="bias" type="number" value="0" step="any" required></label>
+          <label id="data-gaps-label">Missing intervals<select name="gaps"><option value="error">Require every sample</option><option value="hold">Use last value</option><option value="linear">Interpolate between samples</option></select></label>
+          <button>Apply dataset</button>
+        </form>
+      </article>
+      <article>
+        <h2>Data preview</h2>
+        <p id="data-summary" class="muted">Import a CSV to inspect its columns and samples.</p>
+        <div class="table"><table id="data-preview"></table></div>
+        <button id="data-remove" type="button" disabled>Remove dataset</button>
+      </article>
+    </section>
+    <section id="runs" class="columns" hidden>
+      <article>
+        <h2>Run queue</h2>
+        <form id="run-batch">
+          <label>Controllers<select id="batch-controllers" name="controllers" multiple size="5" required></select></label>
+          <button class="primary">Queue selected controllers</button>
+        </form>
+        <div id="job-list"></div>
+      </article>
+      <article>
+        <div class="title"><h2>Run history</h2><button id="refresh-history" type="button">Refresh</button></div>
+        <label class="check"><input id="all-history" type="checkbox"> Show all projects</label>
+        <div id="run-history"></div>
+      </article>
+    </section>
+    <section id="results" hidden>
+      <article>
+        <div class="title"><h2>Run results</h2><div class="actions">
+          <button id="reference" disabled>Use as reference</button>
+          <button id="compare" disabled>Compare with reference</button>
+          <button id="export" disabled>Download results</button>
+          <label>Archived run<select id="archived-run" aria-label="Archived run"><option value="">Select archived run</option></select></label>
+          <label class="button">Open run<input id="open-run" type="file" accept=".json,application/json"></label>
+        </div></div>
+        <div id="archive-downloads" class="actions" hidden>
+          <a class="button" id="archive-trace">Full interval trace</a>
+          <a class="button" id="archive-settlement">Settlement ledger</a>
+          <a class="button" id="archive-experiment">Resolved experiment</a>
+          <a class="button" id="archive-configuration">Run configuration</a>
+          <form id="archive-window">
+            <label>First interval<input name="start" type="number" min="0" value="0" required></label>
+            <label>Interval count<input name="count" type="number" min="1" max="900" value="96" required></label>
+            <button>Inspect exact intervals</button>
+          </form>
+        </div>
+        <p id="empty">Run a simulation to view its results.</p>
+        <div id="report" hidden>
+          <div id="summary" class="summary"></div><div id="comparison"></div><div id="terminal"></div>
+          <div id="run-errors" hidden></div>
+          <div id="plots">
+          <div class="plot-controls">
+            <label>Primary signal<select id="trace"></select></label>
+            <label>Additional signal<select id="trace-choice"></select></label>
+            <button type="button" id="add-trace">Add signal</button>
+            <label>Subplots<select id="plot-layout"><option value="units">Group by unit</option><option value="signals">One per signal</option></select></label>
+          </div>
+          <div id="selection" class="actions selections"></div>
+          <div class="plot-controls">
+            <label class="check"><input id="trace-reference" type="checkbox" checked> Measured reference</label>
+            <label class="check"><input id="run-overlay" type="checkbox"> Baseline controller</label>
+          </div>
+          <div class="actions plot-actions">
+            <button id="zoom-in" type="button">Zoom in</button><button id="zoom-out" type="button">Zoom out</button>
+            <button id="pan-left" type="button">Pan left</button><button id="pan-right" type="button">Pan right</button>
+            <button id="reset-view" type="button">Full range</button>
+          </div>
+          <ul id="plot-legend" aria-label="Visible curves"></ul>
+          <div id="plot"><canvas id="chart" role="img" aria-label="Synchronized signal trajectories"></canvas></div>
+          <label>Data cursor<input type="range" id="cursor-index" min="0" max="0" value="0"></label>
+          <p id="cursor-time" class="muted"></p>
+          <details id="debug-samples" hidden><summary>Controller intermediate values</summary><pre id="debug-values"></pre></details>
+          <details id="diagnostic-timeline" open>
+            <summary>Diagnostic timeline</summary>
+            <div class="timeline-controls">
+              <label>Command channel<select id="timeline-channel"></select></label>
+              <button id="timeline-exact" type="button">Load exact interval and settlement</button>
+            </div>
+            <div id="timeline-stages"></div>
+          </details>
+          <div class="table"><table><thead><tr><th>Signal</th><th>Value</th><th>Sample time</th></tr></thead><tbody id="samples"></tbody></table></div>
+          <div class="actions figure-actions">
+            <label>Figure width<select id="figure-width"><option value="single">3.5 in</option><option value="double">7.5 in</option></select></label>
+            <button id="figure-png" type="button">PNG</button><button id="figure-svg" type="button">SVG</button>
+            <button id="figure-pdf" type="button">PDF</button><button id="figure-csv" type="button">CSV</button>
+          </div>
+          </div>
+        </div>
+      </article>
+    </section>
+      </div>
+    </div>
+  </main>
+  <aside id="activity" aria-label="Workspace activity" hidden>
+    <div class="pane-heading"><h2>Activity</h2><div class="actions">
+      <button id="clear-activity" type="button">Clear</button>
+      <button id="close-activity" type="button" aria-label="Close activity">×</button>
+    </div></div>
+    <ol id="activity-log"></ol>
+  </aside>
+  <footer class="status-bar">
+    <strong id="project-name">Unsaved experiment</strong>
+    <p id="status" role="status" aria-live="polite"></p>
+    <dl><div><dt>Equipment</dt><dd id="stat-equipment">0</dd></div>
+      <div><dt>Meters</dt><dd id="stat-meters">0</dd></div>
+      <div><dt>Intervals</dt><dd id="stat-intervals">0</dd></div></dl>
+    <button id="toggle-activity" type="button" aria-controls="activity" aria-expanded="false">Activity</button>
+  </footer>
+  <dialog id="projects-dialog" aria-labelledby="projects-title">
+    <div class="pane-heading"><h2 id="projects-title">Projects</h2><form method="dialog"><button aria-label="Close projects">×</button></form></div>
+    <form id="project-form" class="dialog-body">
+      <label>Saved projects<select name="project" size="5" aria-label="Saved projects"></select></label>
+      <label>Project name<input name="name" maxlength="96" autocomplete="off"></label>
+      <div class="actions">
+        <button id="project-open" value="open" class="primary">Open project</button>
+        <button id="project-rename" value="rename">Rename</button>
+        <button id="project-copy" value="copy">Duplicate</button>
+        <button value="new">New project</button>
+        <button value="save">Save current as new</button>
+        <button id="project-remove" value="remove">Delete</button>
+      </div>
+      <div class="actions project-transfer">
+        <button id="backup-project" type="button">Export project package</button>
+        <label class="button">Import project package<input id="restore-project-package" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="project-message" role="status"></p>
+    </form>
+    <form id="revision-form" class="dialog-body">
+      <h3>Revisions · <span id="revision-project"></span></h3>
+      <label>Revision name<input id="revision-label" maxlength="96" autocomplete="off"></label>
+      <label>Saved revisions<select id="project-revisions" size="4"></select></label>
+      <div class="actions">
+        <button value="save">Save revision</button>
+        <button value="restore" id="revision-restore">Restore revision</button>
+      </div>
+    </form>
+    <section id="project-delete" class="dialog-body" hidden>
+      <p>Delete <strong id="project-delete-target"></strong> from this browser's project library?</p>
+      <div class="actions"><button id="project-delete-cancel">Cancel</button><button id="project-delete-confirm" class="danger">Delete project</button></div>
+    </section>
+  </dialog>
+  <dialog id="assistant-dialog" aria-labelledby="assistant-title">
+    <div class="pane-heading"><h2 id="assistant-title">Simulation assistant</h2><form method="dialog"><button aria-label="Close assistant">×</button></form></div>
+    <div class="dialog-body assistant-settings">
+      <details open>
+        <summary>Provider settings</summary>
+        <form id="assistant-settings" autocomplete="off">
+          <label>Provider<select name="provider" required></select></label>
+          <label>Model ID<input name="model" maxlength="160" required></label>
+          <label>API key<input name="key" type="password" maxlength="1024" autocomplete="off" required></label>
+          <button id="assistant-test">Test connection</button>
+        </form>
+        <p>Provider and model preferences are saved in this browser. The key stays in this tab and is sent only to the selected provider through the workspace.</p>
+      </details>
+      <label class="assistant-check"><input id="assistant-context" type="checkbox" checked> Include project metadata and assessment results in requests</label>
+    </div>
+    <div id="assistant-transcript" role="log" aria-live="polite"></div>
+    <div class="dialog-body assistant-compose">
+      <div class="actions">
+        <button id="assistant-checks">Review setup</button><button id="assistant-outcome">Explain results</button>
+        <button id="assistant-compare">Plan comparison</button><button id="assistant-clear">Clear chat</button>
+      </div>
+      <form id="assistant-chat">
+        <label>Message<textarea name="message" rows="3" maxlength="6000" required></textarea></label>
+        <button class="primary" id="assistant-send">Send</button>
+      </form>
+      <p id="assistant-status" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

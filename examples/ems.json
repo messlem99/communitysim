@@ -1,0 +1,59 @@
+{
+  "installation": {
+    "meters": {
+      "site": "owner"
+    },
+    "components": {
+      "battery": {
+        "type": "battery",
+        "meter": "site",
+        "parameters": {
+          "capacity": 10,
+          "initial": 5,
+          "charge": 4,
+          "discharge": 4
+        }
+      },
+      "demand": {
+        "type": "load",
+        "meter": "site"
+      }
+    },
+    "expose": {
+      "grid": {
+        "access": "read",
+        "source": "meter/site.power"
+      },
+      "energy": {
+        "access": "read",
+        "source": "battery.energy"
+      },
+      "dispatch": {
+        "access": "write",
+        "source": "battery.request"
+      }
+    }
+  },
+  "experiment": {
+    "start": "2026-01-15T00:00:00Z",
+    "steps": 4,
+    "seconds": 900,
+    "gateway": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "inputs": {
+      "demand.demand": 3
+    }
+  },
+  "controller": {
+    "type": "http",
+    "url": "http://127.0.0.1:3040/ems",
+    "version": "peak-1",
+    "protocol": "1",
+    "timeout": 3,
+    "transport": "gateway"
+  }
+}

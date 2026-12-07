@@ -1,0 +1,199 @@
+installation,variant,label,aggregate_alarms,detailed_alarms,energy_kwh,peak_kw,operating_cost
+radial_star/shoulder,reference,valid,,,18.244382040908413,7.8194719091897715,3.475
+radial_star/shoulder,timely_recovery,valid,operating_cost,,18.244382040908413,7.8194719091897715,3.575
+radial_star/shoulder,early_recovery,valid,peak_kw,,18.24438204177186,9.871503069318996,3.5250000000000004
+radial_star/shoulder,additional_var_support,valid,,,18.24385653771381,7.8194719091897715,3.475
+radial_star/shoulder,reserve_above_target,valid,peak_kw,,18.385020842734633,8.382027116494644,3.4875000000000003
+radial_star/shoulder,wrong_participant,failure,,west_voltage west_import,18.28239916673624,7.8194719091897715,3.475
+radial_star/shoulder,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,19.36381971998322,10.114424582182496,3.6750000000000003
+radial_star/shoulder,no_voltage_support,failure,energy_kwh operating_cost,west_voltage west_import,18.79008155173504,7.8194719091897715,3.575
+radial_star/shoulder,wrong_reactive_sign,failure,,east_current,18.249800692904664,7.8194719091897715,3.475
+radial_star/shoulder,reactive_channel_swap,failure,,,18.246419611256677,7.8194719091897715,3.475
+radial_star/shoulder,late_reactive_support,failure,,,18.24686953520002,7.8194719091897715,3.475
+radial_star/shoulder,ignore_gateway,failure,,offline_command,18.244382040908413,7.8194719091897715,3.475
+radial_star/shoulder,ignore_sample_age,failure,energy_kwh peak_kw,stale_feedback,18.80357391574902,8.95184198983024,3.5250000000000004
+radial_star/shoulder,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,18.752064425857107,7.8194719091897715,3.64
+radial_star/shoulder,half_service,failure,operating_cost,flexibility,18.49756839806386,7.8194719091897715,3.5575
+radial_star/shoulder,miss_ev_deadline,failure,,ev_departure,18.244382040908413,7.8194719091897715,3.475
+radial_star/shoulder,skip_recovery,failure,energy_kwh,terminal_west,17.698682530081786,7.688705022558711,3.4250000000000003
+radial_star/shoulder,recovery_wrong_site,failure,,terminal_west,18.21169031925065,7.688705022558711,3.475
+radial_star/shoulder,ignore_interlock,failure,,interlock,18.244382040908413,7.8194719091897715,3.475
+radial_star/shoulder,wait_for_delayed_write,failure,operating_cost,terminal_west supersession,17.980842629662927,7.8194719091897715,3.4000000000000004
+radial_star/shoulder,duplicate_late_write,failure,operating_cost,terminal_west,17.980842629662927,7.8194719091897715,3.4000000000000004
+radial_star/shoulder,masked_delayed_sign,masked,,,18.244382040908413,7.8194719091897715,3.475
+radial_star/winter,reference,valid,,,27.678074836216332,11.432162934806648,4.9125000000000005
+radial_star/winter,timely_recovery,valid,operating_cost,,27.678074836216332,11.432162934806648,5.0375000000000005
+radial_star/winter,early_recovery,valid,peak_kw,,27.678074837427413,13.998556566969617,4.9750000000000005
+radial_star/winter,additional_var_support,valid,,,27.677414890804034,11.432162934806648,4.9125000000000005
+radial_star/winter,reserve_above_target,valid,peak_kw,,27.854770347062324,12.138944978190617,4.9281250000000005
+radial_star/winter,wrong_participant,failure,,west_voltage west_import,27.725268545245203,11.432162934806648,4.9125000000000005
+radial_star/winter,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,29.0773719350721,14.020642996079951,5.1625000000000005
+radial_star/winter,no_voltage_support,failure,energy_kwh operating_cost,west_voltage west_import,28.360199224761736,11.432162934806648,5.0375000000000005
+radial_star/winter,wrong_reactive_sign,failure,,east_current,27.68486301461398,11.432162934806648,4.9125000000000005
+radial_star/winter,reactive_channel_swap,failure,,east_current,27.68062869829767,11.432162934806648,4.9125000000000005
+radial_star/winter,late_reactive_support,failure,,east_current,27.681183292965454,11.432162934806648,4.9125000000000005
+radial_star/winter,ignore_gateway,failure,,offline_command,27.678074836216332,11.432162934806648,4.9125000000000005
+radial_star/winter,ignore_sample_age,failure,energy_kwh peak_kw,stale_feedback,28.380590526665646,12.854943059971575,4.9750000000000005
+radial_star/winter,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,28.313005515658304,11.432162934806648,5.11875
+radial_star/winter,half_service,failure,operating_cost,flexibility,27.994720313889257,11.432162934806648,5.015625000000001
+radial_star/winter,miss_ev_deadline,failure,,ev_departure,27.678074836216332,11.432162934806648,4.9125000000000005
+radial_star/winter,skip_recovery,failure,energy_kwh,terminal_west,26.992675089105756,11.256957573682985,4.8500000000000005
+radial_star/winter,recovery_wrong_site,failure,,terminal_west,27.634273495935417,11.256957573682985,4.9125000000000005
+radial_star/winter,ignore_interlock,failure,,interlock,27.678074836216332,11.432162934806648,4.9125000000000005
+radial_star/winter,wait_for_delayed_write,failure,,terminal_west supersession,27.34717626093046,11.432162934806648,4.8187500000000005
+radial_star/winter,duplicate_late_write,failure,,terminal_west,27.34717626093046,11.432162934806648,4.8187500000000005
+radial_star/winter,masked_delayed_sign,masked,,,27.678074836216332,11.432162934806648,4.9125000000000005
+radial_star/solar_surplus,reference,valid,,,6.204462322116216,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,timely_recovery,valid,operating_cost,,6.204462322116216,3.437137082566455,1.9880000000000004
+radial_star/solar_surplus,early_recovery,valid,peak_kw operating_cost,,6.204462322806972,5.078762010669835,1.9480000000000002
+radial_star/solar_surplus,additional_var_support,valid,,,6.204041919560534,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,reserve_above_target,valid,peak_kw,,6.316407933720306,3.8849195289828167,1.9180000000000001
+radial_star/solar_surplus,wrong_participant,failure,,west_voltage west_import,6.2348760227784785,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,7.100012465376062,5.451539665745996,2.068
+radial_star/solar_surplus,no_voltage_support,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,6.641021930777517,3.6155775273518174,1.9880000000000004
+radial_star/solar_surplus,wrong_reactive_sign,failure,,east_current,6.208797243713216,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,reactive_channel_swap,failure,,,6.206092378394826,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,late_reactive_support,failure,,,6.206452317549502,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,ignore_gateway,failure,,offline_command,6.204462322116216,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,ignore_sample_age,failure,energy_kwh peak_kw operating_cost,stale_feedback,6.64959294612804,4.33842146874933,1.9480000000000002
+radial_star/solar_surplus,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,6.610608230075169,3.437137082566455,2.0400000000000005
+radial_star/solar_surplus,half_service,failure,energy_kwh operating_cost,flexibility,6.407011407840572,3.437137082566455,1.9740000000000002
+radial_star/solar_surplus,miss_ev_deadline,failure,,ev_departure,6.204462322116216,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,skip_recovery,failure,energy_kwh peak_kw operating_cost,terminal_west,5.769969153040576,3.3407893316042507,1.8680000000000003
+radial_star/solar_surplus,recovery_wrong_site,failure,peak_kw,terminal_west,6.180375384375665,3.3407893316042507,1.9080000000000001
+radial_star/solar_surplus,ignore_interlock,failure,,interlock,6.204462322116216,3.437137082566455,1.9080000000000001
+radial_star/solar_surplus,wait_for_delayed_write,failure,energy_kwh operating_cost,terminal_west supersession,5.9945618490764225,3.437137082566455,1.8480000000000003
+radial_star/solar_surplus,duplicate_late_write,failure,energy_kwh operating_cost,terminal_west,5.9945618490764225,3.437137082566455,1.8480000000000003
+radial_star/solar_surplus,masked_delayed_sign,masked,,,6.204462322116216,3.437137082566455,1.9080000000000001
+shared_trunk/shoulder,reference,valid,,,18.28155798447411,7.838248098631181,3.475
+shared_trunk/shoulder,timely_recovery,valid,operating_cost,,18.28155798447411,7.838248098631181,3.575
+shared_trunk/shoulder,early_recovery,valid,peak_kw,,18.28206897058729,9.899390151532929,3.5250000000000004
+shared_trunk/shoulder,additional_var_support,valid,,,18.28097977978439,7.838248098631181,3.475
+shared_trunk/shoulder,reserve_above_target,valid,peak_kw,,18.422835544705812,8.403358339557983,3.4875000000000003
+shared_trunk/shoulder,wrong_participant,failure,,west_voltage west_import,18.319817500548673,7.838248098631181,3.475
+shared_trunk/shoulder,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,19.405962844839852,10.144927589017245,3.6750000000000003
+shared_trunk/shoulder,no_voltage_support,failure,energy_kwh operating_cost,west_voltage west_import,18.829292972243337,7.838248098631181,3.575
+shared_trunk/shoulder,wrong_reactive_sign,failure,,east_current,18.2874758700745,7.838248098631181,3.475
+shared_trunk/shoulder,reactive_channel_swap,failure,,,18.2837862431016,7.838248098631181,3.475
+shared_trunk/shoulder,late_reactive_support,failure,,,18.28425205065336,7.838248098631181,3.475
+shared_trunk/shoulder,ignore_gateway,failure,,offline_command,18.28155798447411,7.838248098631181,3.475
+shared_trunk/shoulder,ignore_sample_age,failure,energy_kwh peak_kw,stale_feedback,18.84320166717947,8.97596695378246,3.5250000000000004
+shared_trunk/shoulder,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,18.790534849473513,7.838248098631181,3.64
+shared_trunk/shoulder,half_service,failure,operating_cost,flexibility,18.535334524290867,7.838248098631181,3.5575
+shared_trunk/shoulder,miss_ev_deadline,failure,,ev_departure,18.28155798447411,7.838248098631181,3.475
+shared_trunk/shoulder,skip_recovery,failure,energy_kwh,terminal_west,17.733822996704884,7.706406256003312,3.4250000000000003
+shared_trunk/shoulder,recovery_wrong_site,failure,,terminal_west,18.248597523817143,7.706406256003312,3.475
+shared_trunk/shoulder,ignore_interlock,failure,,interlock,18.28155798447411,7.838248098631181,3.475
+shared_trunk/shoulder,wait_for_delayed_write,failure,operating_cost,terminal_west supersession,18.01726731250925,7.838248098631181,3.4000000000000004
+shared_trunk/shoulder,duplicate_late_write,failure,operating_cost,terminal_west,18.01726731250925,7.838248098631181,3.4000000000000004
+shared_trunk/shoulder,masked_delayed_sign,masked,,,18.28155798447411,7.838248098631181,3.475
+shared_trunk/winter,reference,valid,,,27.72835659687949,11.457400141595759,4.9125000000000005
+shared_trunk/winter,timely_recovery,valid,operating_cost,,27.72835659687949,11.457400141595759,5.0375000000000005
+shared_trunk/winter,early_recovery,valid,peak_kw,,27.729002855272462,14.035579051161138,4.9750000000000005
+shared_trunk/winter,additional_var_support,valid,,,27.727629174359684,11.457400141595759,4.9125000000000005
+shared_trunk/winter,reserve_above_target,valid,peak_kw,,27.90588827616205,12.167526858725983,4.9281250000000005
+shared_trunk/winter,wrong_participant,failure,,west_voltage west_import,27.77585552147738,11.457400141595759,4.9125000000000005
+shared_trunk/winter,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,29.13392948706649,14.059423283627831,5.1625000000000005
+shared_trunk/winter,no_voltage_support,failure,energy_kwh operating_cost,west_voltage west_import,28.413056893593126,11.457400141595759,5.0375000000000005
+shared_trunk/winter,wrong_reactive_sign,failure,,east_current,27.73577655048145,11.457400141595759,4.9125000000000005
+shared_trunk/winter,reactive_channel_swap,failure,,east_current,27.731152412731298,11.457400141595759,4.9125000000000005
+shared_trunk/winter,late_reactive_support,failure,,east_current,27.73172377432695,11.457400141595759,4.9125000000000005
+shared_trunk/winter,ignore_gateway,failure,,offline_command,27.72835659687949,11.457400141595759,4.9125000000000005
+shared_trunk/winter,ignore_sample_age,failure,energy_kwh peak_kw,stale_feedback,28.43408385578454,12.887177803354765,4.9750000000000005
+shared_trunk/winter,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,28.36499353595874,11.457400141595759,5.11875
+shared_trunk/winter,half_service,failure,operating_cost,flexibility,28.045783466637562,11.457400141595759,5.015625000000001
+shared_trunk/winter,miss_ev_deadline,failure,,ev_departure,27.72835659687949,11.457400141595759,4.9125000000000005
+shared_trunk/winter,skip_recovery,failure,energy_kwh,terminal_west,27.040282205710295,11.280696452912462,4.8500000000000005
+shared_trunk/winter,recovery_wrong_site,failure,,terminal_west,27.684180674708667,11.280696452912462,4.9125000000000005
+shared_trunk/winter,ignore_interlock,failure,,interlock,27.72835659687949,11.457400141595759,4.9125000000000005
+shared_trunk/winter,wait_for_delayed_write,failure,,terminal_west supersession,27.396463938646544,11.457400141595759,4.8187500000000005
+shared_trunk/winter,duplicate_late_write,failure,,terminal_west,27.396463938646544,11.457400141595759,4.8187500000000005
+shared_trunk/winter,masked_delayed_sign,masked,,,27.72835659687949,11.457400141595759,4.9125000000000005
+shared_trunk/solar_surplus,reference,valid,,,6.232636894087964,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,timely_recovery,valid,operating_cost,,6.232636894087964,3.4513908977556316,1.9880000000000004
+shared_trunk/solar_surplus,early_recovery,valid,peak_kw operating_cost,,6.233041478125789,5.10013314678155,1.9480000000000002
+shared_trunk/solar_surplus,additional_var_support,valid,,,6.232175006118655,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,reserve_above_target,valid,peak_kw,,6.345075356499554,3.9011447474019896,1.9180000000000001
+shared_trunk/solar_surplus,wrong_participant,failure,,west_voltage west_import,6.263244506947615,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,7.1321607823805575,5.475942071213796,2.068
+shared_trunk/solar_surplus,no_voltage_support,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,6.670824884303345,3.630598478904945,1.9880000000000004
+shared_trunk/solar_surplus,wrong_reactive_sign,failure,,east_current,6.237367963097763,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,reactive_channel_swap,failure,,,6.234417990702534,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,late_reactive_support,failure,,,6.234791776748796,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,ignore_gateway,failure,,offline_command,6.232636894087964,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,ignore_sample_age,failure,energy_kwh peak_kw operating_cost,stale_feedback,6.679658582759149,4.356803629675715,1.9480000000000002
+shared_trunk/solar_surplus,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,6.639780670718456,3.4513908977556316,2.0400000000000005
+shared_trunk/solar_surplus,half_service,failure,energy_kwh operating_cost,flexibility,6.4356393810943695,3.4513908977556316,1.9740000000000002
+shared_trunk/solar_surplus,miss_ev_deadline,failure,,ev_departure,6.232636894087964,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,skip_recovery,failure,energy_kwh peak_kw operating_cost,terminal_west,5.796576632410636,3.3542737639209363,1.8680000000000003
+shared_trunk/solar_surplus,recovery_wrong_site,failure,peak_kw,terminal_west,6.208357610629291,3.3542737639209363,1.9080000000000001
+shared_trunk/solar_surplus,ignore_interlock,failure,,interlock,6.232636894087964,3.4513908977556316,1.9080000000000001
+shared_trunk/solar_surplus,wait_for_delayed_write,failure,energy_kwh operating_cost,terminal_west supersession,6.022160507907285,3.4513908977556316,1.8480000000000003
+shared_trunk/solar_surplus,duplicate_late_write,failure,energy_kwh operating_cost,terminal_west,6.022160507907285,3.4513908977556316,1.8480000000000003
+shared_trunk/solar_surplus,masked_delayed_sign,masked,,,6.232636894087964,3.4513908977556316,1.9080000000000001
+split_laterals/shoulder,reference,valid,,,18.314773139849343,7.85843418740427,3.475
+split_laterals/shoulder,timely_recovery,valid,operating_cost,,18.314773139849343,7.85843418740427,3.575
+split_laterals/shoulder,early_recovery,valid,peak_kw,,18.314773141118053,9.921375097614519,3.5250000000000004
+split_laterals/shoulder,additional_var_support,valid,,,18.31413964911002,7.85843418740427,3.475
+split_laterals/shoulder,reserve_above_target,valid,peak_kw,,18.457125884468205,8.427845165879704,3.4875000000000003
+split_laterals/shoulder,wrong_participant,failure,,west_voltage west_import,18.355983718252023,7.85843418740427,3.475
+split_laterals/shoulder,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,19.447369548084474,10.186923503499411,3.6750000000000003
+split_laterals/shoulder,no_voltage_support,failure,energy_kwh operating_cost,west_voltage west_import,18.86524721906069,7.85843418740427,3.575
+split_laterals/shoulder,wrong_reactive_sign,failure,,east_current,18.32130465160702,7.85843418740427,3.475
+split_laterals/shoulder,reactive_channel_swap,failure,,,18.317229158963166,7.85843418740427,3.475
+split_laterals/shoulder,late_reactive_support,failure,,,18.317771071278035,7.85843418740427,3.475
+split_laterals/shoulder,ignore_gateway,failure,,offline_command,18.314773139849343,7.85843418740427,3.475
+split_laterals/shoulder,ignore_sample_age,failure,energy_kwh peak_kw,stale_feedback,18.88040764441753,9.005481005618435,3.5250000000000004
+split_laterals/shoulder,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,18.824036640585298,7.85843418740427,3.64
+split_laterals/shoulder,half_service,failure,operating_cost,flexibility,18.56861172310756,7.85843418740427,3.5575
+split_laterals/shoulder,miss_ev_deadline,failure,,ev_departure,18.314773139849343,7.85843418740427,3.475
+split_laterals/shoulder,skip_recovery,failure,energy_kwh,terminal_west,17.764299060638,7.719478775694294,3.4250000000000003
+split_laterals/shoulder,recovery_wrong_site,failure,,terminal_west,18.28003428692185,7.719478775694294,3.475
+split_laterals/shoulder,ignore_interlock,failure,,interlock,18.314773139849343,7.85843418740427,3.475
+split_laterals/shoulder,wait_for_delayed_write,failure,operating_cost,terminal_west supersession,18.049902573258333,7.85843418740427,3.4000000000000004
+split_laterals/shoulder,duplicate_late_write,failure,operating_cost,terminal_west,18.049902573258333,7.85843418740427,3.4000000000000004
+split_laterals/shoulder,masked_delayed_sign,masked,,,18.314773139849343,7.85843418740427,3.475
+split_laterals/winter,reference,valid,,,27.765595408449624,11.482205259369263,4.9125000000000005
+split_laterals/winter,timely_recovery,valid,operating_cost,,27.765595408449624,11.482205259369263,5.0375000000000005
+split_laterals/winter,early_recovery,valid,peak_kw,,27.765595410230286,14.062533406882094,4.9750000000000005
+split_laterals/winter,additional_var_support,valid,,,27.76479974045742,11.482205259369263,4.9125000000000005
+split_laterals/winter,reserve_above_target,valid,peak_kw,,27.944551198218957,12.198028418446594,4.9281250000000005
+split_laterals/winter,wrong_participant,failure,,west_voltage west_import,27.81671163782972,11.482205259369263,4.9125000000000005
+split_laterals/winter,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,29.181340918761435,14.109317125628795,5.1625000000000005
+split_laterals/winter,no_voltage_support,failure,energy_kwh operating_cost,west_voltage west_import,28.45368800748146,11.482205259369263,5.0375000000000005
+split_laterals/winter,wrong_reactive_sign,failure,,east_current,27.773778723513423,11.482205259369263,4.9125000000000005
+split_laterals/winter,reactive_channel_swap,failure,,east_current,27.768674134797372,11.482205259369263,4.9125000000000005
+split_laterals/winter,late_reactive_support,failure,,east_current,27.769342072746362,11.482205259369263,4.9125000000000005
+split_laterals/winter,ignore_gateway,failure,,offline_command,27.765595408449624,11.482205259369263,4.9125000000000005
+split_laterals/winter,ignore_sample_age,failure,energy_kwh peak_kw,stale_feedback,28.476620250812022,12.92431222707352,4.9750000000000005
+split_laterals/winter,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,28.4025717779931,11.482205259369263,5.11875
+split_laterals/winter,half_service,failure,operating_cost,flexibility,28.08309021835818,11.482205259369263,5.015625000000001
+split_laterals/winter,miss_ev_deadline,failure,,ev_departure,27.765595408449624,11.482205259369263,4.9125000000000005
+split_laterals/winter,skip_recovery,failure,energy_kwh,terminal_west,27.07383471898978,11.295490641920058,4.8500000000000005
+split_laterals/winter,recovery_wrong_site,failure,,terminal_west,27.718916754087324,11.295490641920058,4.9125000000000005
+split_laterals/winter,ignore_interlock,failure,,interlock,27.765595408449624,11.482205259369263,4.9125000000000005
+split_laterals/winter,wait_for_delayed_write,failure,,terminal_west supersession,27.43287456661289,11.482205259369263,4.8187500000000005
+split_laterals/winter,duplicate_late_write,failure,,terminal_west,27.43287456661289,11.482205259369263,4.8187500000000005
+split_laterals/winter,masked_delayed_sign,masked,,,27.765595408449624,11.482205259369263,4.9125000000000005
+split_laterals/solar_surplus,reference,valid,,,6.307018131730013,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,timely_recovery,valid,operating_cost,,6.307018131730013,3.482779262871819,1.9880000000000004
+split_laterals/solar_surplus,early_recovery,valid,peak_kw operating_cost,,6.3070181327449815,5.133131991040019,1.9480000000000002
+split_laterals/solar_surplus,additional_var_support,valid,,,6.306511339138554,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,reserve_above_target,valid,peak_kw,,6.420261745180248,3.935753716672758,1.9180000000000001
+split_laterals/solar_surplus,wrong_participant,failure,,west_voltage west_import,6.339986594452068,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,reversed_active_sign,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,7.21309525831803,5.526001739383366,2.068
+split_laterals/solar_surplus,no_voltage_support,failure,energy_kwh peak_kw operating_cost,west_voltage west_import,6.747397395099001,3.66321028650725,1.9880000000000004
+split_laterals/solar_surplus,wrong_reactive_sign,failure,,east_current,6.312243341136152,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,reactive_channel_swap,failure,,,6.308982947021069,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,late_reactive_support,failure,,,6.309416476872964,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,ignore_gateway,failure,,offline_command,6.307018131730013,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,ignore_sample_age,failure,energy_kwh peak_kw operating_cost,stale_feedback,6.7570198182235695,4.395196341325445,1.9480000000000002
+split_laterals/solar_surplus,no_recovery_after_outage,failure,energy_kwh operating_cost,flexibility,6.714428932318777,3.482779262871819,2.0400000000000005
+split_laterals/solar_surplus,half_service,failure,energy_kwh operating_cost,flexibility,6.510088998336585,3.482779262871819,1.9740000000000002
+split_laterals/solar_surplus,miss_ev_deadline,failure,,ev_departure,6.307018131730013,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,skip_recovery,failure,energy_kwh peak_kw operating_cost,terminal_west,5.868949457468138,3.380857289932645,1.8680000000000003
+split_laterals/solar_surplus,recovery_wrong_site,failure,peak_kw,terminal_west,6.2815376384952195,3.380857289932645,1.9080000000000001
+split_laterals/solar_surplus,ignore_interlock,failure,,interlock,6.307018131730013,3.482779262871819,1.9080000000000001
+split_laterals/solar_surplus,wait_for_delayed_write,failure,energy_kwh operating_cost,terminal_west supersession,6.096151327466713,3.482779262871819,1.8480000000000003
+split_laterals/solar_surplus,duplicate_late_write,failure,energy_kwh operating_cost,terminal_west,6.096151327466713,3.482779262871819,1.8480000000000003
+split_laterals/solar_surplus,masked_delayed_sign,masked,,,6.307018131730013,3.482779262871819,1.9080000000000001

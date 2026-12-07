@@ -1,0 +1,159 @@
+name: Verify simulator
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: python main.py release examples/release.json --jobs 2 --junit release.xml > release.json
+      - run: python main.py campaign --summary > campaign.json
+      - run: python main.py controller-comparison > controller-comparison.json
+      - if: matrix.python == '3.12'
+        run: |
+          python main.py field qiling
+          status=0
+          python main.py field leaf --rebuild > leaf.json || status=$?
+          test "$status" -eq 1
+          python -c 'import json; r=json.load(open("leaf.json")); assert r["tests"]["heldout_voltage"]["value"] < 0.011 and r["tests"]["pulse_10"]["status"] == "failed"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-python-${{ matrix.python }}
+          path: |
+            release.json
+            release.xml
+            campaign.json
+            controller-comparison.json
+
+  feeder-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandapower==3.3.2
+      - run: python -m field.feeder --case all > feeder-reference.json
+      - run: python -m field.scale --buses 3
+      - run: python -m field.scale --buses 1000
+      - run: python -m field.scale --buses 1000 --annual --intervals 96
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feeder-reference
+          path: feeder-reference.json
+
+  epfl-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[validation]'
+      - run: |
+          mkdir -p evidence
+          status=0
+          energy-workspace field epfl --output evidence > evidence/summary.json || status=$?
+          test "$status" -eq 1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          summary = json.loads(Path("evidence/summary.json").read_text())
+          tests = summary["tests"]
+          assert len(tests) == 12 and len(summary["sources"]) == 6
+          assert {name for name, result in tests.items() if result["status"] != "passed"} == {
+              "0_to_m500_early", "0_to_m500_late",
+          }
+          assert abs(tests["0_to_m500_late"]["value"] - 47.1205) < 0.001
+          assert len(Path("evidence/epfl-cycle-power.csv").read_text().splitlines()) == 601
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: epfl-assessment
+          path: evidence/summary.json
+
+  controller-and-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[validation]' emhass==0.20.0
+      - run: docker pull python:3.12-slim
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          from engine.workflow import run
+          from ui.server import lab
+
+          cfg = lab()
+          for name in ("Graph", "Python", "MPC", "DensePolicyExample"):
+              result = run(cfg | {"controller": {"type": "registered", "id": name}}, Path("."))
+              assert result["status"] == "completed", (name, result.get("errors"))
+              assert any("controller_debug" in row for row in result["rows"]), name
+          PY
+      - run: python -m field.workflow_benchmark --buses 1000 --intervals 96 > workflow.json
+      - run: python -m field.emhass_study > emhass.json
+      - run: python main.py controller-study --output verification > verification.json
+      - run: |
+          python -m field.controller_methods --output methods > methods.json
+          python - <<'PY'
+          import json
+
+          results = json.load(open("methods.json"))
+          assert results["external_ems_version"] == "0.20.0"
+          assert len(results["groups"]) == 9
+          assert all(case["emhass_solver_calls"] == 11 and len(case["controllers"]) == 6
+                     for case in results["groups"].values())
+          PY
+      - run: python -m field.controller_figures verification/campaign.json methods.json --output figures
+      - run: python -m field.workflow_benchmark --mixed --buses 250 --intervals 96 > mixed-workflow.json
+      - run: |
+          code=0
+          python -m field.ev > ev.json || code=$?
+          test "$code" -eq 1
+          python -m field.thermal > thermal.json
+          python - <<'PY'
+          import json
+
+          ev = json.load(open("ev.json"))
+          assert ev["sessions"] == 99 and ev["samples"] == 3076 and not ev["passed"]
+          thermal = json.load(open("thermal.json"))
+          assert thermal["tests"]["temperature_rmse"]["status"] == "passed"
+          PY
+      - run: |
+          status=0
+          python -m field.charging_site > charging-site.json || status=$?
+          test "$status" -eq 1
+          python -c 'import json; d=json.load(open("charging-site.json")); assert d["minutes_compared"] == 44640 and d["operating_periods"]["station_both_connected"]["minutes"] == 590 and 21 < d["operating_periods"]["station_active"]["rmse_kw"] < 22'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: controller-and-workflow-reports
+          path: |
+            workflow.json
+            emhass.json
+            verification.json
+            verification/runs.csv
+            methods.json
+            methods/q-policies.json
+            figures/
+            mixed-workflow.json
+            ev.json
+            thermal.json
+            charging-site.json

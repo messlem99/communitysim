@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you publish or present research that used this software, cite CommunitySim, credit Messlem Abdelkader, and identify the version or revision you used."
+title: "CommunitySim"
+type: software
+authors:
+  - family-names: "Messlem"
+    given-names: "Abdelkader"
+repository-code: "https://github.com/messlem99/communitysim"
+version: "0.3.0"
+license-url: "https://github.com/messlem99/communitysim/blob/main/LICENSE"

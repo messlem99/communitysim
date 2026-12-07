@@ -1,0 +1,66 @@
+{
+  "installation": {
+    "meters": {"home": "resident", "roof": "producer"},
+    "subsystems": {
+      "storage": {
+        "version": "1",
+        "parameters": {"capacity": 10},
+        "components": {
+          "cell": {
+            "type": "battery",
+            "parameters": {
+              "capacity": {"parameter": "capacity"},
+              "initial": 4,
+              "charge": 4,
+              "discharge": 4,
+              "charge_efficiency": 0.9,
+              "discharge_efficiency": 0.9
+            }
+          }
+        },
+        "ports": {"request": "cell.request", "energy": "cell.energy"}
+      }
+    },
+    "components": {
+      "battery": {"type": "subsystem", "subsystem": "storage", "meter": "home"},
+      "house": {"type": "load", "meter": "home"},
+      "pv": {"type": "solar", "meter": "roof"}
+    },
+    "expose": {
+      "dispatch": {"source": "battery.request", "access": "write"},
+      "energy": {"source": "battery.energy", "access": "read"},
+      "grid": {"source": "meter/home.power", "access": "read"}
+    },
+    "gateway": {"delay": 0, "expiry": 1}
+  },
+  "experiment": {
+    "start": "2026-01-15T10:00:00+01:00",
+    "seconds": 900,
+    "steps": 4,
+    "inputs": {
+      "house.demand": {"file": "profiles.csv", "column": "demand_kw"},
+      "pv.generation": {"file": "profiles.csv", "column": "pv_kw"},
+      "battery/cell.discharge_limit": [4, 1, 4, 4]
+    },
+    "gateway": [1, 1, 0, 1],
+    "settlement": {
+      "eligible": ["home", "roof"],
+      "interval_steps": 4,
+      "import": 0.25,
+      "export": 0.08,
+      "sharing": 0.1
+    },
+    "tests": {
+      "import": {"signal": "meter/home.power", "metric": "max", "max": 3},
+      "telemetry_recovery": {
+        "metric": "response",
+        "trigger": "gateway",
+        "response": "quality/grid",
+        "window": [1, 4],
+        "max": 0,
+        "required": true
+      }
+    }
+  },
+  "controller": {"type": "schedule", "commands": {"dispatch": [-2, -2, -2, -2]}}
+}
